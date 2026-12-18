@@ -68,10 +68,10 @@ spat_map(pop, "field", title = "Simulated spatial field (replicate 1)",
 summ <- aggregate(cbind(estimate, true, error, relative_error) ~ design, res, mean)
 summ$rmse_of_estimate <- tapply(res$error^2, res$design, function(e) sqrt(mean(e)))[summ$design]
 summ[order(abs(summ$error)), ]
-#>    design  estimate     true      error relative_error rmse_of_estimate
-#> 1   block 1.0081986 1.089919 -0.0817204    -0.06810415        0.1985053
-#> 2 cluster 1.3655448 1.089919  0.2756259     0.25316593        0.3926292
-#> 3  random 0.7400054 1.089919 -0.3499136    -0.31460621        0.3662327
+#>    design  estimate     true       error relative_error rmse_of_estimate
+#> 1   block 1.0098672 1.089429 -0.07956194    -0.06625707        0.1969639
+#> 2 cluster 1.3648728 1.089429  0.27544368     0.25342553        0.3923013
+#> 3  random 0.7398535 1.089429 -0.34957566    -0.31452126        0.3656993
 ```
 
 ``` r
