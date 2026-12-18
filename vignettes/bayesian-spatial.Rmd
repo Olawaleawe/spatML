@@ -1,0 +1,166 @@
+---
+title: "Bayesian spatial models: BYM2 disease mapping and SPDE geostatistics"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Bayesian spatial models: BYM2 disease mapping and SPDE geostatistics}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5,
+                      fig.height = 4.5, dpi = 72)
+```
+
+`spatML` 0.2.0 adds the two latent Gaussian models that dominate applied
+spatial epidemiology and environmental mapping:
+
+- **BYM2 disease mapping** (`spat_bym2()`): Poisson or binomial counts for
+  areas with a random effect that mixes unstructured noise and a scaled
+  intrinsic CAR field (Riebler et al. 2016).
+- **SPDE geostatistics** (`spat_mesh()`, `spat_spde()`): Matern fields
+  represented as sparse Gaussian Markov random fields on a triangular mesh
+  (Lindgren, Rue and Lindstrom 2011).
+
+Both have two engines. The **native** engine is part of `spatML` and needs
+no extra software: BYM2 uses a Laplace approximation with the
+hyperparameters at their posterior mode (the empirical Bayes strategy of
+INLA), and SPDE uses exact maximum likelihood on the sparse precision
+matrix. The **INLA** engine (`engine = "inla"`) runs the full integrated
+nested Laplace approximation with penalised complexity priors when the
+`INLA` package is installed from <https://www.r-inla.org>.
+
+```{r}
+library(spatML)
+```
+
+## Part I. BYM2 disease mapping of SIDS in North Carolina
+
+### Fitting the model
+
+```{r}
+bym2 <- spat_bym2(SID74 ~ nwprop74, nc_sids, population = "BIR74", seed = 1)
+bym2
+```
+
+The coefficient of `nwprop74` is a log relative risk: `exp_mean` is the
+multiplicative change in risk per unit (here from 0 to 100% non-white
+births). `sigma` is the total standard deviation of the area effects on the
+log scale, and `phi` the share of that variance which is spatially
+structured.
+
+### Maps of risk, exceedance and uncertainty
+
+```{r, fig.height = 3.6}
+plot(bym2)
+plot(bym2, type = "exceedance")
+plot(bym2, type = "uncertainty")
+```
+
+Exceedance probabilities, P(RR > 1), are often more useful for public
+health action than point estimates: a county with a high relative risk
+but a wide interval may not be a confident hot spot.
+
+### Comparing random effect structures
+
+```{r}
+fits <- list(
+  bym2  = bym2,
+  besag = spat_bym2(SID74 ~ nwprop74, nc_sids, population = "BIR74",
+                    model = "besag", seed = 1),
+  iid   = spat_bym2(SID74 ~ nwprop74, nc_sids, population = "BIR74",
+                    model = "iid", seed = 1))
+data.frame(model = names(fits),
+           WAIC = sapply(fits, function(f) round(f$waic, 2)),
+           DIC = sapply(fits, function(f) round(f$dic, 2)),
+           log_mlik = sapply(fits, function(f) round(f$mlik, 2)))
+```
+
+Once the share of non-white births is in the model, an independent effect
+explains the remaining variation about as well as a spatial one, which is
+consistent with the wide interval for `phi`.
+
+### Bayesian versus empirical Bayes smoothing
+
+```{r}
+eb <- spat_disease(nc_sids, observed = "SID74", population = "BIR74")
+plot(eb$eb_rr, bym2$areas$rr_median, xlab = "Empirical Bayes relative risk",
+     ylab = "BYM2 posterior median relative risk", pch = 19, col = "#2C7BB6")
+abline(0, 1, lty = 2)
+```
+
+### Using INLA
+
+With INLA installed, the same call runs full Bayesian inference with PC
+priors \(P(\sigma > 1) = 0.01\) and \(P(\phi < 0.5) = 2/3\):
+
+```{r, eval = FALSE}
+bym2_inla <- spat_bym2(SID74 ~ nwprop74, nc_sids, population = "BIR74",
+                       engine = "inla")
+```
+
+## Part II. SPDE geostatistics of zinc in the Meuse floodplain
+
+### The mesh
+
+The mesh should be fine relative to the spatial range and extend beyond
+the data so that boundary effects do not reach the observations.
+
+```{r}
+mesh <- spat_mesh(meuse_soil, max_edge = 150)
+mesh
+plot(mesh)
+```
+
+### Fitting and predicting
+
+```{r}
+spde <- spat_spde(log(zinc) ~ sqrt(dist), meuse_soil, mesh = mesh,
+                  newdata = meuse_grid)
+spde
+plot(spde)
+plot(spde, what = "se")
+```
+
+### Agreement with Matern kriging
+
+The SPDE field is a Matern field with smoothness 1. Kriging with the same
+covariance parameters gives almost identical predictions:
+
+```{r}
+if (requireNamespace("gstat", quietly = TRUE)) {
+  pr <- spde$params$estimate
+  vm <- gstat::vgm(pr[2]^2, "Mat", pr[1] / sqrt(8), pr[3]^2, kappa = 1)
+  uk <- gstat::krige(log(zinc) ~ sqrt(dist), meuse_soil, meuse_grid, vm,
+                     debug.level = 0)
+  c(correlation = cor(uk$var1.pred, spde$prediction$pred),
+    max_abs_difference = max(abs(uk$var1.pred - spde$prediction$pred)))
+}
+```
+
+The advantage of the SPDE representation is scale: its precision matrix
+is sparse, so the cost grows roughly linearly with the number of mesh
+nodes rather than cubically with the number of observations.
+
+### Using INLA
+
+```{r, eval = FALSE}
+spde_inla <- spat_spde(log(zinc) ~ sqrt(dist), meuse_soil, mesh = mesh,
+                       newdata = meuse_grid, engine = "inla",
+                       prior_range = c(200, 0.5), prior_sigma = c(1, 0.01))
+```
+
+## References
+
+Lindgren, F., Rue, H. and Lindstrom, J. (2011). An explicit link between
+Gaussian fields and Gaussian Markov random fields: the stochastic partial
+differential equation approach. *Journal of the Royal Statistical Society
+B*, 73, 423-498.
+
+Riebler, A., Sorbye, S. H., Simpson, D. and Rue, H. (2016). An intuitive
+Bayesian spatial model for disease mapping that accounts for scaling.
+*Statistical Methods in Medical Research*, 25, 1145-1165.
+
+Rue, H., Martino, S. and Chopin, N. (2009). Approximate Bayesian inference
+for latent Gaussian models by using integrated nested Laplace
+approximations. *Journal of the Royal Statistical Society B*, 71, 319-392.
