@@ -1,0 +1,121 @@
+---
+title: "Explainable spatial AI: where and why a model predicts what it does"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Explainable spatial AI: where and why a model predicts what it does}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+has_ranger <- requireNamespace("ranger", quietly = TRUE)
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 6.5,
+                      fig.height = 4.5, dpi = 72, eval = has_ranger)
+```
+
+Standard explainable AI asks *which* variables drive a model. For spatial
+data the more useful question is *where* they drive it, and whether their
+role changes across space. `spatML` attaches every explanation to a
+location and provides four tools:
+
+| Tool | Question answered |
+|---|---|
+| `spat_importance()` | How much does the model rely on each variable overall? |
+| `spat_explain()` | How much does each variable contribute to each prediction (Shapley values), relative to the whole study area or to the local neighbourhood? |
+| `spat_lime()` | What local linear model describes the predictor's behaviour around each location? |
+| `spat_local_importance()` | Which variable dominates the model in each part of the map? |
+
+```{r}
+library(spatML)
+soil <- meuse_soil[!is.na(meuse_soil$om), ]
+rf <- spat_ml(log(zinc) ~ elev + dist + om + ffreq + soil, soil, "ranger",
+              validation = "cluster", seed = 1, num.trees = 300)
+```
+
+## 1. Global importance
+
+```{r}
+plot(spat_importance(rf, nsim = 5, seed = 1))
+```
+
+## 2. Shapley values with a global reference
+
+Each prediction is decomposed into additive contributions that sum to the
+difference between the prediction and the average prediction.
+
+```{r}
+ex <- spat_explain(rf, nsim = 50, seed = 1)
+ex
+plot(ex)
+```
+
+`summary()` adds Moran's I of each variable's contributions. Significant
+spatial autocorrelation shows that a variable's effect forms regional
+patterns rather than being constant.
+
+```{r}
+summary(ex)
+spat_xai_map(ex, c("dist", "elev"))
+```
+
+## 3. Shapley values with a spatially local reference
+
+With `background = "local"`, absent features are filled in from the
+nearest training locations. Each Shapley value then explains why the
+prediction *at this location* differs from predictions in its own
+neighbourhood: a spatial question that a global reference cannot answer.
+
+```{r}
+exl <- spat_explain(rf, nsim = 50, background = "local", k_local = 25, seed = 1)
+summary(exl)
+spat_xai_map(exl, c("dist", "elev"))
+```
+
+Comparing the two summaries separates variables that matter because they
+differ *between* regions (large global, small local contributions) from
+variables that matter *within* neighbourhoods.
+
+```{r}
+cmp <- merge(summary(ex)[, c("feature", "mean_abs")],
+             summary(exl)[, c("feature", "mean_abs")],
+             by = "feature", suffixes = c("_global", "_local"))
+cmp$local_share <- round(cmp$mean_abs_local / cmp$mean_abs_global, 2)
+cmp
+```
+
+## 4. Spatial LIME
+
+`spat_lime()` fits a weighted linear surrogate of the model around each
+observation. With `k_local`, perturbations are drawn from the geographic
+neighbourhood, so the surrogate describes the model's behaviour locally in
+both feature space and geographic space. Coefficients are changes in the
+prediction per standard deviation of each numeric variable.
+
+```{r}
+sl <- spat_lime(rf, n_samples = 200, k_local = 40, seed = 1)
+sl
+spat_xai_map(sl, c("dist", "om"))
+```
+
+The fidelity (weighted R-squared) of each surrogate tells where a linear
+summary of the model is trustworthy.
+
+```{r}
+summary(sl$fidelity)
+```
+
+## 5. Geographically varying importance
+
+`spat_local_importance()` smooths absolute contributions with a
+geographically weighted kernel and reports the locally dominant variable.
+
+```{r}
+li <- spat_local_importance(ex, k = 30)
+table(li$dominant)
+plot(li)
+plot(li, feature = "elev")
+```
+
+Distance to the river dominates almost everywhere, but elevation takes
+over in parts of the floodplain where distance varies little: an insight
+that a single global importance ranking hides.
