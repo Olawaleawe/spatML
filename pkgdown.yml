@@ -1,0 +1,14 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  explainable-ai: explainable-ai.html
+  geostatistics: geostatistics.html
+  responsible-ai: responsible-ai.html
+  simulation-study: simulation-study.html
+  spatial-ml: spatial-ml.html
+  spatML: spatML.html
+last_built: 2026-12-18T16:57Z
+urls:
+  reference: https://olawaleawe.github.io/spatML/reference
+  article: https://olawaleawe.github.io/spatML/articles
