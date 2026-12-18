@@ -1,0 +1,69 @@
+Package: spatML
+Type: Package
+Title: Spatial Statistics and Machine Learning
+Version: 0.1.0
+Authors@R:
+    person(given = "Olawale", family = "Awe",
+           role = c("aut", "cre", "cph"),
+           email = "olawaleawe@gmail.com",
+           comment = c(ORCID = "0000-0002-0442-4519"))
+Description: An integrated framework from spatial statistics to explainable
+    and responsible geospatial artificial intelligence. Covers spatial data
+    checking and exploration; neighbourhoods, spatial weights, global and
+    local Moran's I (Anselin 1995 <doi:10.1111/j.1538-4632.1995.tb00338.x>),
+    Getis-Ord hot spots, disease mapping with empirical Bayes smoothing
+    (Marshall 1991 <doi:10.2307/2347593>), maximum likelihood spatial lag and
+    spatial error regression, and geographically weighted regression;
+    variograms with ordinary and universal kriging; kernel intensity,
+    Ripley's K and L functions and Poisson point process regression. Its
+    machine learning layer offers spatial feature engineering, a common
+    interface to random forests, gradient boosting, elastic net, support
+    vector machines, neural networks, generalised additive models,
+    regression trees and nearest neighbours for regression and binary
+    classification, spatial block, cluster, environmental and buffered
+    cross-validation (Roberts et al. 2017 <doi:10.1111/ecog.02881>) and
+    forward feature selection (Meyer et al. 2018
+    <doi:10.1016/j.envsoft.2017.12.001>). Explainability tools include
+    Shapley values with global or spatially local reference distributions
+    (Strumbelj and Kononenko 2014 <doi:10.1007/s10115-013-0679-x>), spatial
+    local surrogate (LIME-type) explanations (Ribeiro et al. 2016
+    <doi:10.1145/2939672.2939778>) and geographically varying feature
+    importance. Responsible modelling tools include area of applicability
+    estimation (Meyer and Pebesma 2021 <doi:10.1111/2041-210X.13650>),
+    spatially weighted conformal prediction intervals, geographic fairness
+    audits and an integrated model audit, with automated reporting.
+License: GPL (>= 3)
+URL: https://github.com/Olawaleawe/spatML
+BugReports: https://github.com/Olawaleawe/spatML/issues
+Depends:
+    R (>= 4.1.0)
+Imports:
+    ggplot2 (>= 3.4.0),
+    sf (>= 1.0-0),
+    stats,
+    tools,
+    utils
+Suggests:
+    e1071,
+    gbm,
+    glmnet,
+    gstat,
+    knitr,
+    mgcv,
+    nnet,
+    randomForest,
+    ranger,
+    rmarkdown,
+    rpart,
+    spatialreg,
+    spatstat.model,
+    spatstat.geom,
+    spdep,
+    testthat (>= 3.0.0),
+    xgboost
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+Encoding: UTF-8
+LazyData: true
+Language: en-GB
+RoxygenNote: 7.3.1

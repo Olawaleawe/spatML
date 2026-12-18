@@ -1,0 +1,45 @@
+url: https://olawaleawe.github.io/spatML/
+template:
+  bootstrap: 5
+  bootswatch: flatly
+home:
+  title: "spatML: Spatial Statistics and Machine Learning in R"
+  description: "From Spatial Statistics to Explainable and Responsible Geospatial AI"
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+articles:
+- title: Spatial statistics
+  contents:
+  - spatML
+  - geostatistics
+- title: Spatial machine learning and AI
+  contents:
+  - spatial-ml
+  - explainable-ai
+  - responsible-ai
+- title: Methodology
+  contents:
+  - simulation-study
+reference:
+- title: "1. Spatial data management and exploration"
+  contents: [spat_data, spat_check, spat_crs, spat_missing, spat_explore, spat_map, spat_simulate]
+- title: "2. Areal and lattice data analysis"
+  contents: [spat_neighbors, spat_weights, spat_lag, spat_moran, spat_moran_plot, spat_local, spat_getis, spat_disease, spat_smooth, spat_sar, spat_gwr]
+- title: "3. Geostatistical modelling"
+  contents: [spat_variogram, spat_varfit, spat_krige, spat_krige_cv, spat_grid]
+- title: "4. Spatial point pattern analysis"
+  contents: [spat_ppp, spat_kde, spat_ripley, spat_nearest, spat_ppm]
+- title: "5. Spatial machine learning"
+  contents: [spat_learners, spat_features, spat_ml, predict.spat_ml, spat_ffs]
+- title: "6. Explainable spatial AI"
+  contents: [spat_importance, spat_explain, summary.spat_explain, spat_lime, spat_local_importance, spat_xai_map]
+- title: "7. Spatial validation and model diagnostics"
+  contents: [spat_folds, spat_evaluate, spat_compare, spat_diagnostics, spat_fairness, spat_conformal, spat_aoa, spat_audit]
+- title: "8. Publication-ready research and reporting"
+  contents: [spat_report, spat_reproducibility, spatML-plots]
+- title: "Datasets"
+  contents: [nc_sids, meuse_soil, meuse_grid, redwood_saplings]
+- title: "Package"
+  contents: [spatML-package]
