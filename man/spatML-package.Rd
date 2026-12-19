@@ -90,7 +90,7 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Olawale Awe \email{olawaleawe@gmail.com} (\href{https://orcid.org/0000-0002-0442-4519}{ORCID}) [copyright holder]
+\strong{Maintainer}: Olushina Olawale Awe \email{olawaleawe@gmail.com} (\href{https://orcid.org/0000-0002-0442-4519}{ORCID}) [copyright holder]
 
 }
 \keyword{internal}

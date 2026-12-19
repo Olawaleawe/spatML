@@ -1,12 +1,12 @@
 bibentry(
   bibtype = "Manual",
   title = "{spatML}: Spatial Statistics and Machine Learning in {R}",
-  author = person("Olawale", "Awe", comment = c(ORCID = "0000-0002-0442-4519")),
+  author = person(c("Olushina", "Olawale"), "Awe", comment = c(ORCID = "0000-0002-0442-4519")),
   year = "2026",
-  note = "R package version 0.2.0. From Spatial Statistics to Explainable and Responsible Geospatial AI",
+  note = "R package version 0.2.1. From Spatial Statistics to Explainable and Responsible Geospatial AI",
   url = "https://github.com/Olawaleawe/spatML",
   textVersion = paste(
-    "Awe, O. (2026).",
+    "Awe, O. O. (2026).",
     "spatML: Spatial Statistics and Machine Learning in R.",
-    "R package version 0.2.0. https://github.com/Olawaleawe/spatML")
+    "R package version 0.2.1. https://github.com/Olawaleawe/spatML")
 )

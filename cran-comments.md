@@ -1,13 +1,16 @@
-## Submission
+## Resubmission
 
-This is the first submission of spatML (version 0.1.0).
+This is a resubmission of spatML (now version 0.2.1). In response to the
+CRAN review I removed the GitHub Actions badge from README.md, whose URL
+(https://github.com/Olawaleawe/spatML/actions/workflows/R-CMD-check.yaml)
+was reported as 404. No other URLs to GitHub Actions remain.
 
 ## Test environments
 
 * Ubuntu 24.04 (noble), R 4.3.3: R CMD check --as-cran
-* GitHub Actions (to run after the repository is created): macOS release,
-  Windows release, Ubuntu devel, release and oldrel-1
-* win-builder R-devel (to run before submission)
+* win-builder, Windows Server 2022, R Under development (2026-12-17 r91109 ucrt)
+* GitHub Actions: macOS release, Windows release, Ubuntu devel, release and
+  oldrel-1
 
 ## R CMD check results
 
@@ -16,9 +19,16 @@ This is the first submission of spatML (version 0.1.0).
 * checking CRAN incoming feasibility ... NOTE
   New submission
 
-  Possibly misspelled words in DESCRIPTION are author names and technical
-  terms (e.g. Getis, Kononenko, Strumbelj, Pebesma, kriging, geospatial,
-  LIME).
+  Possibly misspelled words in DESCRIPTION: these are author names (Anselin,
+  Besag, Getis, Kononenko, Lindgren, Ord, Pebesma, Ribeiro, Riebler,
+  Strumbelj), method and software names (BYM, INLA, Matern, Shapley), "et al"
+  in citations, and technical terms (Explainability, geospatial,
+  variograms). All are spelled correctly.
+
+  Suggests or Enhances not in mainstream repositories: INLA. It is available
+  from the repository given in Additional_repositories. INLA is only used
+  when a user requests engine = "inla"; it is never required by examples,
+  tests or vignettes, which use the package's own native engines.
 
 ## Notes for the CRAN team
 

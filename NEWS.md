@@ -1,3 +1,42 @@
+# spatML 0.2.1
+
+* Resubmission: removed the GitHub Actions badge from the README, whose
+  workflow URL was reported as invalid by CRAN's incoming checks.
+
+# spatML 0.2.0
+
+## Bayesian spatial models
+
+* `spat_bym2()`: Bayesian disease mapping with BYM2, Besag (ICAR) or iid
+  random effects for Poisson or binomial counts. The scaled ICAR component
+  follows Sorbye and Rue (2014) and Riebler et al. (2016), with sum-to-zero
+  constraints per connected component and independent effects for islands.
+  Two engines: `"native"` (Laplace approximation with hyperparameters at their
+  posterior mode, PC prior on the standard deviation) and `"inla"` (full INLA
+  with PC priors, when the INLA package is installed). Output includes
+  posterior relative risks with 95% intervals, exceedance probabilities,
+  area random effects, log marginal likelihood, DIC and WAIC, and maps of
+  risk, exceedance, effects and uncertainty.
+* `spat_mesh()`: triangular mesh with outer extension, finite element mass
+  and stiffness matrices, and projection to observation locations.
+* `spat_spde()`: Matern (smoothness 1) geostatistical models through the
+  SPDE approach, with exact sparse maximum likelihood (`"native"`) or INLA
+  with PC priors (`"inla"`), fixed effects, predictions and standard errors.
+* New vignette `bayesian-spatial`.
+
+## Validation
+
+* BYM2 relative risks agree with an MRF smoother in mgcv (correlation above
+  0.99); the model reduces to the Poisson GLM when there is no extra
+  variation; the scaled ICAR has unit geometric mean variance.
+* SPDE predictions agree with Matern kriging in gstat (correlation above
+  0.999); finite element matrices satisfy exact consistency checks.
+
+## Dependencies
+
+* Matrix moves to Imports; INLA is suggested from its own repository
+  (`Additional_repositories`).
+
 # spatML 0.1.0
 
 First release of spatML, *from spatial statistics to explainable and

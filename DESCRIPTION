@@ -1,9 +1,9 @@
 Package: spatML
 Type: Package
 Title: Spatial Statistics and Machine Learning
-Version: 0.1.0
+Version: 0.2.1
 Authors@R:
-    person(given = "Olawale", family = "Awe",
+    person(given = c("Olushina", "Olawale"), family = "Awe",
            role = c("aut", "cre", "cph"),
            email = "olawaleawe@gmail.com",
            comment = c(ORCID = "0000-0002-0442-4519"))
@@ -12,9 +12,14 @@ Description: An integrated framework from spatial statistics to explainable
     checking and exploration; neighbourhoods, spatial weights, global and
     local Moran's I (Anselin 1995 <doi:10.1111/j.1538-4632.1995.tb00338.x>),
     Getis-Ord hot spots, disease mapping with empirical Bayes smoothing
-    (Marshall 1991 <doi:10.2307/2347593>), maximum likelihood spatial lag and
+    (Marshall 1991 <doi:10.2307/2347593>) and Bayesian BYM2, Besag and iid
+    models (Riebler et al. 2016 <doi:10.1177/0962280216660421>) fitted by a
+    Laplace approximation or optionally by INLA (Rue et al. 2009
+    <doi:10.1111/j.1467-9868.2008.00700.x>), maximum likelihood spatial lag and
     spatial error regression, and geographically weighted regression;
-    variograms with ordinary and universal kriging; kernel intensity,
+    variograms with ordinary and universal kriging, and Matern models through
+    the stochastic partial differential equation approach (Lindgren et al.
+    2011 <doi:10.1111/j.1467-9868.2011.00777.x>); kernel intensity,
     Ripley's K and L functions and Poisson point process regression. Its
     machine learning layer offers spatial feature engineering, a common
     interface to random forests, gradient boosting, elastic net, support
@@ -39,6 +44,7 @@ Depends:
     R (>= 4.1.0)
 Imports:
     ggplot2 (>= 3.4.0),
+    Matrix,
     sf (>= 1.0-0),
     stats,
     tools,
@@ -48,6 +54,7 @@ Suggests:
     gbm,
     glmnet,
     gstat,
+    INLA,
     knitr,
     mgcv,
     nnet,
@@ -62,6 +69,7 @@ Suggests:
     testthat (>= 3.0.0),
     xgboost
 VignetteBuilder: knitr
+Additional_repositories: https://inla.r-inla-download.org/R/stable
 Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true

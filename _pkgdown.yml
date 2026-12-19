@@ -14,6 +14,9 @@ articles:
   contents:
   - spatML
   - geostatistics
+- title: Bayesian spatial models
+  contents:
+  - bayesian-spatial
 - title: Spatial machine learning and AI
   contents:
   - spatial-ml
@@ -26,9 +29,9 @@ reference:
 - title: "1. Spatial data management and exploration"
   contents: [spat_data, spat_check, spat_crs, spat_missing, spat_explore, spat_map, spat_simulate]
 - title: "2. Areal and lattice data analysis"
-  contents: [spat_neighbors, spat_weights, spat_lag, spat_moran, spat_moran_plot, spat_local, spat_getis, spat_disease, spat_smooth, spat_sar, spat_gwr]
+  contents: [spat_neighbors, spat_weights, spat_lag, spat_moran, spat_moran_plot, spat_local, spat_getis, spat_disease, spat_smooth, spat_bym2, spat_sar, spat_gwr]
 - title: "3. Geostatistical modelling"
-  contents: [spat_variogram, spat_varfit, spat_krige, spat_krige_cv, spat_grid]
+  contents: [spat_variogram, spat_varfit, spat_krige, spat_krige_cv, spat_grid, spat_mesh, spat_spde]
 - title: "4. Spatial point pattern analysis"
   contents: [spat_ppp, spat_kde, spat_ripley, spat_nearest, spat_ppm]
 - title: "5. Spatial machine learning"

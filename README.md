@@ -1,12 +1,8 @@
-# spatML <img src="https://img.shields.io/badge/R-package-276DC3" align="right"/>
+# spatML
 
 **Spatial Statistics and Machine Learning in R**
 
 *From Spatial Statistics to Explainable and Responsible Geospatial AI*
-
-<!-- badges: start -->
-[![R-CMD-check](https://github.com/Olawaleawe/spatML/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Olawaleawe/spatML/actions/workflows/R-CMD-check.yaml)
-<!-- badges: end -->
 
 `spatML` is an integrated R framework that takes a spatial analysis from
 data checking and exploratory statistics, through spatial statistical
@@ -19,7 +15,7 @@ and `ggplot2` figures.
 
 ```r
 # From the source tarball
-install.packages("spatML_0.1.0.tar.gz", repos = NULL, type = "source")
+install.packages("spatML_0.2.1.tar.gz", repos = NULL, type = "source")
 
 # Development version
 # remotes::install_github("Olawaleawe/spatML")
@@ -34,13 +30,33 @@ optional: install the ones you need (`ranger`, `xgboost`, `gbm`, `glmnet`,
 | Component | Key functions |
 |---|---|
 | 1. Spatial data management and exploration | `spat_data()`, `spat_check()`, `spat_crs()`, `spat_missing()`, `spat_explore()`, `spat_map()`, `spat_simulate()` |
-| 2. Areal and lattice data analysis | `spat_neighbors()`, `spat_weights()`, `spat_moran()`, `spat_local()`, `spat_getis()`, `spat_disease()`, `spat_smooth()`, `spat_sar()`, `spat_gwr()` |
-| 3. Geostatistical modelling | `spat_variogram()`, `spat_varfit()`, `spat_krige()`, `spat_krige_cv()`, `spat_grid()` |
+| 2. Areal and lattice data analysis | `spat_neighbors()`, `spat_weights()`, `spat_moran()`, `spat_local()`, `spat_getis()`, `spat_disease()`, `spat_smooth()`, `spat_bym2()`, `spat_sar()`, `spat_gwr()` |
+| 3. Geostatistical modelling | `spat_variogram()`, `spat_varfit()`, `spat_krige()`, `spat_krige_cv()`, `spat_grid()`, `spat_mesh()`, `spat_spde()` |
 | 4. Spatial point pattern analysis | `spat_ppp()`, `spat_kde()`, `spat_ripley()`, `spat_nearest()`, `spat_ppm()` |
 | 5. Spatial machine learning | `spat_learners()`, `spat_features()`, `spat_ml()`, `predict()`, `spat_ffs()` |
 | 6. Explainable spatial AI | `spat_importance()`, `spat_explain()`, `spat_lime()`, `spat_local_importance()`, `spat_xai_map()` |
 | 7. Spatial validation and model diagnostics | `spat_folds()`, `spat_evaluate()`, `spat_compare()`, `spat_diagnostics()`, `spat_fairness()`, `spat_conformal()`, `spat_aoa()`, `spat_audit()` |
 | 8. Publication-ready research and reporting | `spat_report()`, `spat_reproducibility()`, `plot()` methods |
+
+## Bayesian spatial models (new in 0.2.0)
+
+`spat_bym2()` fits BYM2, Besag and iid disease mapping models and
+`spat_spde()` fits Matern geostatistical models by the SPDE approach. Both
+run with a built-in engine (Laplace approximation for BYM2, sparse maximum
+likelihood for SPDE) or, with `engine = "inla"`, through
+[INLA](https://www.r-inla.org):
+
+```r
+bym2 <- spat_bym2(SID74 ~ nwprop74, nc_sids, population = "BIR74")
+plot(bym2, type = "exceedance")
+
+mesh <- spat_mesh(meuse_soil, max_edge = 150)
+spde <- spat_spde(log(zinc) ~ sqrt(dist), meuse_soil, mesh = mesh, newdata = meuse_grid)
+plot(spde)
+
+# INLA engine (install INLA from https://www.r-inla.org first)
+# spat_bym2(SID74 ~ nwprop74, nc_sids, population = "BIR74", engine = "inla")
+```
 
 ## Twelve learners, one interface
 
@@ -99,6 +115,7 @@ spat_audit(rf, group = "soil", newdata = meuse_soil)
 |---|---|
 | `vignette("spatML")` | Data, areal analysis, disease mapping, spatial regression |
 | `vignette("geostatistics")` | Variograms, kriging, point patterns, point process regression |
+| `vignette("bayesian-spatial")` | BYM2 disease mapping and SPDE geostatistics |
 | `vignette("spatial-ml")` | Learners, spatial cross-validation, benchmarking, classification, feature selection |
 | `vignette("explainable-ai")` | Global and local Shapley values, spatial LIME, local importance |
 | `vignette("responsible-ai")` | Fairness, conformal intervals, area of applicability, audit, reporting |
@@ -111,7 +128,9 @@ Moran's I, local Moran's I (total and conditional randomisation),
 Getis-Ord statistics and empirical Bayes rates against **spdep**; spatial
 lag and error models, standard errors and impacts against **spatialreg**;
 empirical variograms and ordinary and universal kriging against **gstat**;
-Poisson point process regression against **spatstat.model**; Clark-Evans
+Poisson point process regression against **spatstat.model**; BYM2
+relative risks against an MRF smoother in **mgcv**; SPDE predictions against
+Matern kriging in **gstat**; Clark-Evans
 tests against **spatstat**. Shapley values and LIME coefficients are
 checked against the exact values for linear models.
 
@@ -130,8 +149,8 @@ checked against the exact values for linear models.
 citation("spatML")
 ```
 
-Awe, O. (2026). *spatML: Spatial Statistics and Machine Learning in R*. R
-package version 0.1.0. https://github.com/Olawaleawe/spatML
+Awe, O. O. (2026). *spatML: Spatial Statistics and Machine Learning in R*. R
+package version 0.2.1. https://github.com/Olawaleawe/spatML
 
 ## License
 
