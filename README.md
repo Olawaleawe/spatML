@@ -1,5 +1,9 @@
 # spatML
 
+<!-- badges: start -->
+[![R-CMD-check](https://github.com/Olawaleawe/spatML/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/Olawaleawe/spatML/actions/workflows/R-CMD-check.yaml)
+<!-- badges: end -->
+
 **Spatial Statistics and Machine Learning in R**
 
 *From Spatial Statistics to Explainable and Responsible Geospatial AI*
