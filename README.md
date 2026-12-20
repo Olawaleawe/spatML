@@ -159,3 +159,8 @@ package version 0.2.1. https://github.com/Olawaleawe/spatML
 ## License
 
 GPL (>= 3)
+
+## Python version
+
+A Python port with the same methods plus advanced visualisations is in the
+[`python/`](python) folder (`pip install spatml` once published on PyPI).

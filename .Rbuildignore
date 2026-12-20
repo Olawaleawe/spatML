@@ -8,3 +8,4 @@
 ^pkgdown$
 ^\.github$
 ^TECHNICAL-SPECIFICATION\.md$
+^python$

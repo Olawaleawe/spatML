@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spatml"
+version = "0.1.0"
+description = "Spatial Statistics and Machine Learning in Python: from spatial statistics to explainable and responsible geospatial AI"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Olushina Olawale Awe", email = "olawaleawe@gmail.com" }]
+maintainers = [{ name = "Olushina Olawale Awe", email = "olawaleawe@gmail.com" }]
+keywords = [
+    "spatial statistics", "geostatistics", "kriging", "spatial autocorrelation", "disease mapping",
+    "BYM2", "SPDE", "GWR", "spatial cross-validation", "explainable AI", "SHAP", "conformal prediction",
+    "area of applicability", "fairness", "GeoAI", "geopandas",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy>=1.23",
+    "scipy>=1.9",
+    "pandas>=1.5",
+    "geopandas>=0.14",
+    "shapely>=2.0",
+    "scikit-learn>=1.2",
+    "matplotlib>=3.6",
+]
+
+[project.optional-dependencies]
+interactive = ["plotly>=5.15"]
+boosting = ["xgboost>=1.7", "lightgbm>=4.0"]
+all = ["plotly>=5.15", "xgboost>=1.7", "lightgbm>=4.0"]
+dev = ["pytest>=7", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/Olawaleawe/spatML/tree/main/python"
+Source = "https://github.com/Olawaleawe/spatML/tree/main/python"
+Issues = "https://github.com/Olawaleawe/spatML/issues"
+"R package" = "https://github.com/Olawaleawe/spatML"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+spatml = ["datasets/*.csv", "datasets/*.geojson"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning", "ignore::FutureWarning", "ignore::DeprecationWarning"]
